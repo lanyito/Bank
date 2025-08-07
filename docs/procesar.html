@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de Bolita ✅</title>
+   <style>
+    /* ... Aquí va todo tu CSS que ya me diste, lo dejo intacto ... */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-image: url('img/manos.jpg'); /* <-- CAMBIA esta ruta si quieres otra imagen */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+nav {
+  display: flex;
+  background-color: #41729f;
+  color: white;
+  padding: 0.625rem 1.25rem; /* 10px 20px */
+  justify-content: space-around;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.1em;
+  cursor: pointer;
+  padding: 0.5rem 1rem; /* 8px 16px */
+  transition: background 0.3s;
+}
+
+nav button:hover,
+nav button.active {
+  background-color: #305875;
+  border-radius: 0.375rem; /* 6px */
+}
+
+section {
+  display: none;
+  padding: 1.25rem; /* 20px */
+  max-width: 56.25rem; /* 900px */
+  margin: auto;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1rem; /* 16px */
+  box-shadow: 0 0.25rem 1.875rem rgba(0, 0, 0, 0.1); /* 0 4px 30px */
+  backdrop-filter: blur(0.75rem); /* 12px */
+  -webkit-backdrop-filter: blur(0.75rem);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.3); /* 1px */
+  position: relative; /* necesario para ::before */
+  z-index: 1;
+}
+
+section.active {
+  display: block;
+}
+
+textarea {
+  width: 100%;
+  height: 12.5rem; /* 200px */
+  padding: 0.625rem; /* 10px */
+  font-size: 1em;
+  border: 0.0625rem solid #ccc; /* 1px */
+  border-radius: 0.375rem; /* 6px */
+  resize: vertical;
+  background: #fff;
+}
+
+button.action {
+  margin-top: 0.625rem; /* 10px */
+  padding: 0.75rem; /* 12px */
+  width: 100%;
+  font-size: 1.1em;
+  background: #6a8caf;
+  color: #fff;
+  border: none;
+  border-radius: 0.375rem; /* 6px */
+  cursor: pointer;
+  transition: .3s;
+}
+
+button.action:hover {
+  background: #587996;
+}
+
+#clearBtn {
+  background: #d9534f;
+}
+
+#clearBtn:hover {
+  background: #b7413e;
+}
+
+.number-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.375rem 0.625rem; /* 6px 10px */
+  font-size: 1em;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 0.5rem; /* 8px */
+  margin-bottom: 0.5rem; /* 8px */
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05); /* 0 2px 8px */
+}
+
+#numbersList {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1rem; /* 16px */
+  padding: 0.9375rem; /* 15px */
+  box-shadow: 0 0.25rem 1.875rem rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(0.75rem);
+  -webkit-backdrop-filter: blur(0.75rem);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.3);
+}
+
+.number {
+  width: 2.5rem; /* 40px */
+  font-weight: bold;
+  color: #3a5068;
+}
+
+.amount,
+.pay {
+  width: 6.25rem; /* 100px */
+  text-align: right;
+}
+
+.pay {
+  width: 7.5rem; /* 120px */
+  font-weight: bold;
+  color: #41729f;
+}
+
+.highlight {
+  background: #d9edf7;
+  border-radius: 0.25rem; /* 4px */
+}
+
+.top-earner {
+  background-color: #d6f5d6 !important;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.totals {
+  margin-top: 0.9375rem; /* 15px */
+  padding-top: 0.625rem; /* 10px */
+  border-top: 0.125rem solid #6a8caf; /* 2px */
+  font-size: 1.1em;
+  color: #2e4053;
+  font-weight: bold;
+  background: rgba(238, 244, 251, 0.8);
+  border-radius: 0.375rem; /* 6px */
+  padding: 0.625rem; /* 10px */
+  box-shadow: 0 0.25rem 1.875rem rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(0.75rem);
+  -webkit-backdrop-filter: blur(0.75rem);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.3);
+}
+
+.error {
+  color: #d9534f;
+  font-weight: bold;
+  margin-top: 0.5rem; /* 8px */
+}
+
+.special-section {
+  margin-top: 1.25rem; /* 20px */
+  padding: 0.625rem; /* 10px */
+  background: rgba(238, 244, 251, 0.8);
+  border-radius: 1rem; /* 16px */
+  box-shadow: 0 0.25rem 1.875rem rgba(60, 120, 180, 0.15);
+  backdrop-filter: blur(0.75rem);
+  -webkit-backdrop-filter: blur(0.75rem);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.3);
+}
+
+.special-section h3 {
+  margin-bottom: 0.625rem; /* 10px */
+  color: #2e4053;
+  border-bottom: 0.125rem solid #6a8caf; /* 2px */
+  padding-bottom: 0.25rem; /* 4px */
+}
+
+.special-list {
+  max-height: 11.25rem; /* 180px */
+  overflow-y: auto;
+}
+
+.special-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0.625rem 0.75rem; /* 10px 12px */
+  font-weight: 600;
+  color: #41729f;
+  gap: 0.3125rem; /* 5px */
+  word-break: break-word;
+  font-size: 0.95em;
+}
+
+.special-item:nth-child(even) {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 0.5rem; /* 8px */
+}
+
+.special-item span {
+  width: 100%;
+}
+
+
+    /* resto del css omitido para abreviar */
+</style>
+
+ 
+  <script src="java/funciones.js" defer></script>
+</head>
+<body>
+  <!-- Aquí va TODO tu HTML tal cual, sin cambios -->
+  
+  <!-- NAV -->
+  <nav class="minimal-nav">
+    <button class="tablink active" onclick="showTab('procesar')">📝 Procesar</button>
+    <button class="tablink" onclick="showTab('Lista')">📄 Lista</button>
+    <button class="tablink" onclick="showTab('Centenas')">🎲 Centenas</button>
+    <button class="tablink" onclick="showTab('Parlet')">🎲 Parlet</button>
+    <button class="tablink" onclick="showTab('Tripletas')">🎲 Tripletas</button>
+    <button class="tablink" onclick="showTab('calculos')">📊 Cálculos</button>
+  </nav>
+
+  <style>
+  .minimal-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem; /* 12px */
+  background: transparent;  /* Sin fondo */
+  padding: 0.625rem 1.25rem; /* 10px 20px */
+  border-radius: 0;         /* Sin bordes redondeados */
+  box-shadow: none;         /* Sin sombra */
+  position: sticky;
+  top: 0.625rem; /* 10px */
+  z-index: 10000;
+  user-select: none;
+}
+
+.minimal-nav .tablink {
+  background: rgba(255 255 255 / 0.2); /* Fondo semitransparente solo en botones */
+  border: none;
+  color: #000;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.5rem 1rem; /* 8px 16px */
+  border-radius: 0.75rem; /* 12px */
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+  box-shadow: inset 0 0 0 0 transparent;
+}
+
+.minimal-nav .tablink:hover:not(.active) {
+  background: rgba(255 255 255 / 0.4);
+  box-shadow: 0 0 0.5rem rgba(0, 160, 255, 0.6); /* 8px */
+  color: #007acc;
+  transform: translateY(-0.125rem); /* -2px */
+}
+
+.minimal-nav .tablink.active {
+  background: #007acc;
+  color: white;
+  box-shadow: 0 0 0.625rem #007accaa; /* 10px */
+  transform: translateY(-0.125rem); /* -2px */
+}
+
+.minimal-nav .tablink:active {
+  transform: scale(0.95);
+}
+
+#inputBets {
+  width: 100%;
+  height: 12.5rem; /* 200px */
+  padding: 0.75rem; /* 12px */
+  font-size: 1em;
+  border: 0.0625rem solid rgba(0,0,0,0.2); /* 1px */
+  border-radius: 0.5rem; /* 8px */
+  resize: vertical;
+  background: rgba(255, 255, 255, 0.35); /* Fondo translúcido */
+  color: #000; /* Letras negras para buena visibilidad */
+  box-shadow: 0 0.25rem 0.625rem rgba(0,0,0,0.1); /* 4px 10px */
+  transition: background 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#inputBets:focus {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: #007acc;
+  outline: none;
+  box-shadow: 0 0 0.5rem #007acc88; /* 8px */
+}
+
+
+</style>
+
+
+
+  <!-- PROCESAR -->
+  
+  <section id="procesar" class="active">
+    <h2>Ingresa apuestas (una por línea):</h2>
+      <div id="highlightedBets"></div>
+        <textarea id="inputBets" placeholder="Ejemplo:
+        21-70
+        21*78-150
+        059-50
+        24x80_con_100
+        14-80-50-50
+        T9-900-900-900
+        Parejas_con_50-50-50"></textarea>
+
+       <!-- CONTENEDOR GLASS / MINIMALISTA -->
+<div style="
+margin-top: 1.25rem;       
+background: rgba(255, 255, 255, 0.15);
+border-radius: 0.75rem;    
+padding: 1.25rem;          
+box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.1);
+backdrop-filter: blur(0.625rem);  
+color: #000;
+font-family: 'Segoe UI', sans-serif;
+font-size: 0.875rem;       
+
+">
+
+  <!-- BOTONES DE ACCIÓN -->
+  <div style="
+  margin-bottom: 0.9375rem; 
+  display: flex;
+  gap: 0.625rem;">
+    <button class="action-glass" id="processBtn">📥 Procesar apuestas</button>
+    <button class="action-glass" id="clearBtn">🗑️ Borrar datos</button>
+  </div>
+
+  <!-- MENSAJE DE ERROR -->
+<div id="errorMsg" class="error" style="display:none; color: red;"></div>
+
+<!-- CONFIGURACIONES -->
+<div id="configPanel" style="display: flex; flex-wrap: wrap; gap: 0.9375rem;">
+  
+  <label>Fijo paga:
+    <input id="precioFijo" type="number" value="70" min="1" style="width: 5rem; padding: 0.3125rem; border-radius: 0.5rem; border: none;">
+  </label>
+
+  <label>Centena:
+    <input id="precioCentena" type="number" value="300" min="1" style="width: 5rem; padding: 0.3125rem; border-radius: 0.5rem; border: none;">
+  </label>
+
+  <label>Parlet:
+    <input id="precioParlet" type="number" value="400" min="1" style="width: 5rem; padding: 0.3125rem; border-radius: 0.5rem; border: none;">
+  </label>
+
+  <label>Tripleta:
+    <input id="precioTripleta" type="number" value="70" min="1" style="width: 5rem; padding: 0.3125rem; border-radius: 0.5rem; border: none;">
+  </label>
+
+  <label>Descuento %:
+    <input id="porcentajeDescuento" type="number" value="25" min="0" max="100" style="width: 3.75rem; padding: 0.3125rem; border-radius: 0.5rem; border: none;">
+  </label>
+
+  <button onclick="aplicarConfiguracion()" class="action-glass" style="margin-top: 0.3125rem;">💾 Aplicar</button>
+</div>
+
+</div>
+
+<!-- ESTILO GLOBAL DE BOTONES -->
+<style>
+  .action-glass {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  padding: 0.625rem 1rem; /* 10px 16px */
+  border-radius: 0.625rem; /* 10px */
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0.25rem 0.375rem rgba(0,0,0,0.1); /* 0 4px 6px */
+  backdrop-filter: blur(5px);
+}
+
+.action-glass:hover {
+  background: rgba(255, 255, 255, 0.45);
+  transform: translateY(-0.125rem); /* -2px */
+  box-shadow: 0 0.375rem 0.625rem rgba(0,0,0,0.15); /* 0 6px 10px */
+}
+
+.action-glass:active {
+  transform: scale(0.98);
+}
+
+</style>
+
+      </div>
+
+
+  </section>
+
+  
+
+  <!-- JUGADAS -->
+  <section id="Lista">
+    <h2>Resumen de Apuestas Normales</h2>
+    <div id="numbersList"></div>
+
+    
+  </section>
+
+ <!-- Especiales -->
+  <section id="Centenas">
+  <div class="special-section" id="centenaSection" style="flex: 1; min-width: 16.25rem;">
+    <h3>Centenas </h3>
+    <div id="centenaList" class="special-list"></div>
+  </div>
+</section>
+  
+<section id="Parlet">
+  <div class="special-section" id="parletSection" style="flex: 1; min-width: 16.25rem;">
+    <h3>Parlet </h3>
+    <div id="parletList" class="special-list"></div>
+  </div>
+</section>
+  
+<section id="Tripletas">
+  <div class="special-section" id="tripletaSection" style="flex: 1; min-width: 16.25rem;">
+    <h3>Tripletas</h3>
+    <div id="tripletaList" class="special-list"></div>
+  </div>
+</section>
+
+</section>
+
+
+<!-- CÁLCULOS -->
+<section id="calculos" style="padding: 1.25rem;">
+  <h2 style="color: #000; font-weight: 600; font-size: 1.375rem; margin-bottom: 1.25rem;">Totales y Resumen Final</h2>
+
+  <div class="totals" id="categoryTotals" style="background: rgba(255,255,255,0.1); border-radius: 0.5rem; padding: 0.625rem; font-weight: 600; margin-bottom: 0.625rem; color: #000;"></div>
+  <div class="totals" id="totalsSummary" style="background: rgba(255,255,255,0.05); border-radius: 0.5rem; padding: 0.625rem; color: #000;"></div>
+
+  <!-- BLOQUE PRINCIPAL -->
+  <div style="
+    margin-top: 1.5625rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+  ">
+
+    <!-- CONTENEDOR FLEXIBLE -->
+    <div style="display: flex; gap: 1.25rem; align-items: flex-start; margin-top: 1.25rem;">
+
+      <!-- BLOQUE DE PAGOS -->
+      <div style="
+        flex: 1;
+        background: rgba(255,255,255,0.04);
+        border-radius: 0.875rem;
+        padding: 1.25rem;
+        border: 1px dashed rgba(255,255,255,0.2);
+        color: #000;
+      ">
+
+        <h3 style="margin-top: 0; color: #000; font-size: 1.125rem;">Resumen de Pagos</h3>
+
+        <!-- Entrada del monto -->
+        <input type="number" id="montoPagoInput" placeholder="Monto a pagar" 
+          style="
+            width: 100%;
+            padding: 0.625rem;
+            margin-bottom: 0.75rem;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 0.5rem;
+            color: #000;
+            font-size: 0.875rem;
+          ">
+
+        <!-- Botón para sumar -->
+        <button onclick="sumarPago()" style="
+          width: 100%;
+          background: #00c3ff;
+          border: none;
+          padding: 0.625rem;
+          border-radius: 0.5rem;
+          color: white;
+          font-weight: bold;
+          cursor: pointer;
+          margin-bottom: 0.625rem;
+          transition: background 0.3s ease, transform 0.2s ease;
+        " onmouseover="this.style.background='#009ed9'; this.style.transform='scale(1.03)'" 
+           onmouseout="this.style.background='#00c3ff'; this.style.transform='scale(1)'">
+          ➕ Sumar
+        </button>
+
+        <!-- Textarea -->
+        <textarea 
+          id="listaPagos" 
+          rows="1" 
+          readonly 
+          style="
+            width: 100%; 
+            height: 1.875rem; 
+            font-size: 0.75rem; 
+            padding: 0.25rem 0.375rem; 
+            margin-bottom: 0.625rem; 
+            resize: none; 
+            line-height: 1.1; 
+            overflow: hidden;
+            background: rgba(255,255,255,0.08);
+            border: none;
+            border-radius: 0.375rem;
+            color: #000;
+          ">
+        </textarea>
+
+        <!-- Total premios -->
+        <div style="margin-bottom: 0.625rem; font-size: 0.875rem; color: #000;">
+          Total premios: <strong id="totalPagos" style="color: #000;">0</strong>
+        </div>
+
+        <!-- Botón para restar al Neto -->
+        <button onclick="restarDelNeto()" style="
+          width: 100%;
+          background: #ff4e50;
+          border: none;
+          padding: 0.625rem;
+          border-radius: 0.5rem;
+          color: white;
+          font-weight: bold;
+          cursor: pointer;
+          margin-bottom: 0.625rem;
+          transition: background 0.3s ease, transform 0.2s ease;
+        " onmouseover="this.style.background='#e63e41'; this.style.transform='scale(1.03)'" 
+           onmouseout="this.style.background='#ff4e50'; this.style.transform='scale(1)'">
+          ➖ Restar al Neto
+        </button>
+
+        <!-- Resultado neto -->
+        <div id="resultadoNeto" style="
+          margin-top: 0.625rem;
+          font-weight: bold;
+          font-size: 0.9375rem;
+          color: #000;
+          background: rgba(255,255,255,0.3);
+          padding: 0.5rem;
+          border-radius: 0.5rem;
+          text-align: center;
+        "></div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- JS para tabs -->
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tablink').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+<!-- Antes del cierre de </body> -->
+<script src="java/funciones.js"></script>  <!-- Asegúrate de que la ruta sea correcta -->
+<script>
+  // Asigna el evento onclick directamente (por si falla el defer)
+  document.getElementById("calcularPremiosBtn").onclick = analizarResultado;
+</script>
+
+<script>
+  if (!navigator.onLine) {
+    alert("❌ Esta aplicación requiere conexión a internet para funcionar.");
+    // Redirige o bloquea la página
+    window.location.href = "sin-conexion.html"; // O recarga cuando vuelva
+  }
+
+  window.addEventListener("offline", () => {
+    alert("📴 Se ha perdido la conexión. Se cerrará la aplicación.");
+    window.location.href = "sin-conexion.html";
+  });
+</script>
+
+
+</body>
+</html>

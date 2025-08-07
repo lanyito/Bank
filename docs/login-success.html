@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bienvenido a CalculadoraBolita</title>
+  <link rel="stylesheet" href="style/login-success.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎉 ¡Bienvenido a CalculadoraBolita!</h1>
+    <p class="intro">Esta es tu guía rápida para comenzar a trabajar con la plataforma.</p>
+
+    <section class="section">
+      <h2>🧾 ¿Qué puedes hacer aquí?</h2>
+      <ul>
+        <li>💡 Procesar apuestas directamente desde el área de trabajo.</li>
+        <li>💰 Gestionar precios, ganancias y errores en tiempo real.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>📄 Área de trabajo (textarea)</h2>
+      <p>Si hay algún error de formato, el sistema marcará la línea incorrecta y deberás corregirla manualmente. Usa un formato limpio, tipo:</p>
+     
+    </section>
+
+    <section class="section">
+      <h2>📦 Menú de precios (editable)</h2>
+      <p>Puedes personalizar los precios a tu gusto. El sistema usa estos datos para calcular automáticamente los premios según los aciertos de los jugadores.</p>
+    </section>
+
+    <section class="section">
+      <h2>🔎 Cálculo de premios</h2>
+      <p>Después de ingresar los números al lado de cada quien sale el dinero a pagar.</p>
+    </section>
+
+    <section class="section">
+      <h2>⚠️ Notas importantes</h2>
+      <ul>
+        <li>Si el sistema no reconoce una línea, no se calculará hasta corregirla.</li>
+        <li>Usa solo espacios y evita caracteres especiales innecesarios.</li>
+        <li>Todo se calcula localmente, sin guardar datos en ningún servidor.</li>
+      </ul>
+    </section>
+
+    <a href="procesar.html" class="btn">🚀 Ir al Área de Trabajo</a>
+  </div>
+
+  <script>
+  if (!navigator.onLine) {
+    alert("❌ Esta aplicación requiere conexión a internet para funcionar.");
+    // Redirige o bloquea la página
+    window.location.href = "sin-conexion.html"; // O recarga cuando vuelva
+  }
+
+  window.addEventListener("offline", () => {
+    alert("📴 Se ha perdido la conexión. Se cerrará la aplicación.");
+    window.location.href = "sin-conexion.html";
+  });
+</script>
+
+
+</body>
+</html>
