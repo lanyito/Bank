@@ -1,20 +1,31 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🚫 Sin Conexión</title>
-  <link rel="stylesheet" href="/style/sin-conexion.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <title>Sin conexión - Calculadora de Bolita</title>
+ 
 </head>
 <body>
-  <div class="container">
-    <div class="icono">📵</div>
-    <h1>¡Prohibido el paso sin conexión!</h1>
-    <p>Esta aplicación necesita conexión a Internet para funcionar correctamente.</p>
-    <p>Conéctate y vuelve a intentarlo. ¡Gracias!</p>
-    <button onclick="location.reload()">🔄 Reintentar</button>
-  </div>
+  <img src="https://cdn-icons-png.flaticon.com/512/3182/3182696.png" alt="Cable desconectado" />
+  <h1>⚠️ Sin conexión a internet</h1>
+  <p>La aplicación necesita conexión para funcionar.</p>
+  <button id="reintentarBtn">🔄 Reintentar conexión</button>
+
+  <script>
+    const btn = document.getElementById('reintentarBtn');
+    btn.addEventListener('click', () => {
+      if (navigator.onLine) {
+        const ultimaPagina = localStorage.getItem('ultimaPagina') || 'procesar.html';
+        window.location.href = ultimaPagina;
+      } else {
+        alert('No hay conexión. Por favor, intenta nuevamente.');
+      }
+    });
+
+    window.addEventListener('online', () => {
+      const ultimaPagina = localStorage.getItem('ultimaPagina') || 'procesar.html';
+      window.location.href = ultimaPagina;
+    });
+  </script>
 </body>
 </html>

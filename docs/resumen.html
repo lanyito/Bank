@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumen semanal</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style/resumen.css" />
+
+</head>
+<body>
+<div style="display: flex; justify-content: flex-end; margin: 1.5rem 2rem 0 0;">
+    <a href="procesar.html" style="
+        display: inline-block;
+        background: linear-gradient(90deg, #4f8cff 0%, #38e6c5 100%);
+        color: #fff;
+        font-weight: 600;
+        padding: 0.75em 2em;
+        border-radius: 2em;
+        box-shadow: 0 2px 8px rgba(79,140,255,0.15);
+        text-decoration: none;
+        font-size: 1.1rem;
+        letter-spacing: 0.03em;
+        transition: background 0.2s, transform 0.15s;
+    " onmouseover="this.style.background='linear-gradient(90deg,#38e6c5 0%,#4f8cff 100%)';this.style.transform='scale(1.04)';"
+         onmouseout="this.style.background='linear-gradient(90deg,#4f8cff 0%,#38e6c5 100%)';this.style.transform='scale(1)';">
+        ⬅️ Volver al area de trabajo
+    </a>
+</div>
+  <header>
+    <h1>📊 Resumen semanal</h1>
+  </header>
+
+  <main class="container">
+   <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Día</th>
+          <th>Día (Turno)</th>
+          <th>Noche (Turno)</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-resumen">
+        <!-- Filas generadas por JS -->
+      </tbody>
+    </table>
+</div>
+    <div class="resumen-total">
+      <p>✅ Total positivos: <span id="totalPositivos">0</span></p>
+      <p>❌ Total negativos: <span id="totalNegativos">0</span></p>
+      <h3>💰 Ganancia final: <span id="gananciaFinal">0</span></h3>
+    </div>
+
+    <div class="acciones">
+      <button id="borrarTodo">🗑️ Borrar todo</button>
+    </div>
+  </main>
+
+  <script type="module" src="java/resumen.js"></script>
+
+<script type="module">
+  import { iniciarControlSesion } from '.docs/java/seguridad.js'; // ruta correcta a tu JS
+
+  iniciarControlSesion();
+</script>
+
+
+</body>
+</html>
